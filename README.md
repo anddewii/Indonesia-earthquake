@@ -4,6 +4,22 @@ An interactive WebGIS for exploring earthquake locations, magnitudes, and depths
 
 Created for **#30DayMapChallenge — Day 1: Points**.
 
+## Live WebGIS
+
+**[Explore Indonesia Earthquakes →](https://anddewii.github.io/Indonesia-earthquake/)**
+
+Open the map directly in your browser. No installation is required.
+
+## How to Use
+
+1. Explore the map by panning and zooming. Click an earthquake point to view its event details.
+2. Enter a province, regency, or city name and press **Search** or **Enter** to navigate to it. Administrative boundaries appear when available.
+3. Set a date range and minimum/maximum magnitude, then click **Apply**. Applying filters returns the map to the Indonesia overview.
+4. Click **Reset** to restore the default filters and Indonesia overview.
+5. Click **Basemap** in the lower-right corner to switch between Light, Dark, and Streets.
+
+The earthquake count includes all events matching the filters, including events outside the visible map area.
+
 ## Features
 
 - Interactive earthquake map with clickable event details.
@@ -15,7 +31,9 @@ Created for **#30DayMapChallenge — Day 1: Points**.
 
 ## Data
 
-Earthquake records come from the **USGS Earthquake Catalog**, covering events from **January 2000 to the dataset's retrieval date**, with a minimum magnitude of **4.5**.
+Earthquake records come from the **USGS Earthquake Catalog**, covering a requested period of **1 January 2000–29 October 2026**, with a minimum magnitude of **4.5**.
+
+The published dataset's retrieval cutoff is **29 October 2026, 07:25:50 UTC**. The number displayed on the map reflects the active filters and spatial screening; it can differ from the number of records in the downloaded file.
 
 Each event includes:
 
@@ -82,13 +100,14 @@ Open **http://localhost:8000** in your browser.
 
 An internet connection is required for external libraries, basemaps, region search, and country data used during spatial screening.
 
-## Publish with GitHub Pages
+## Hosting
 
-1. Upload `index.html`, `README.md`, and the `data` folder.
-2. Open **Settings → Pages**.
-3. Select **Deploy from a branch**.
-4. Choose **main** and **/ (root)**.
-5. Click **Save**.
+The WebGIS is published with **GitHub Pages** from the `main` branch and repository root.
+
+- **Website:** https://anddewii.github.io/Indonesia-earthquake/
+- **Repository:** https://github.com/anddewii/Indonesia-earthquake
+
+To refresh the earthquake snapshot, regenerate the data, apply the required spatial exclusions, and upload the updated `data/earthquakes.geojson` and `data/metadata.json`. Website publication does not automatically download newer USGS records.
 
 ## Technologies
 
